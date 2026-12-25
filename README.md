@@ -10,7 +10,7 @@
 >
 > 像这样，有意去掉一个部分，尽量保持其他条件一致，看看结果怎么变，就是一种消融实验。这里要留意，换一批几乎没有错别字的问题，纠错带来的提升可能就小多了。
 
-**[安装](#安装) · [查看技能原文](shixiong/SKILL.md) · [反馈案例](https://github.com/atitititi/upperclassman-/issues)**
+**[安装](#安装) · [查看技能原文](shixiong/SKILL.md) · [反馈案例](https://github.com/atitititi/Upperclassman/issues)**
 
 ## 先试一个问题
 
@@ -29,25 +29,25 @@
 ### Windows PowerShell
 
 ```powershell
-git clone https://github.com/atitititi/upperclassman-.git
+git clone https://github.com/atitititi/Upperclassman.git
 $root = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { "$HOME/.codex" }
 $target = Join-Path $root "skills/shixiong"
 if (Test-Path $target) { throw "已存在 $target，请先检查本地版本" } else {
     New-Item -ItemType Directory -Force -Path "$root/skills" | Out-Null
-    Copy-Item -Recurse ./upperclassman-/shixiong $target
+    Copy-Item -Recurse ./Upperclassman/shixiong $target
 }
 ```
 
 ### macOS / Linux
 
 ```bash
-git clone https://github.com/atitititi/upperclassman-.git &&
+git clone https://github.com/atitititi/Upperclassman.git &&
 skills="${CODEX_HOME:-$HOME/.codex}/skills" &&
 mkdir -p "$skills" &&
 if [ -e "$skills/shixiong" ]; then
   echo "已存在 $skills/shixiong，请先检查本地版本"
 else
-  cp -R ./upperclassman-/shixiong "$skills/"
+  cp -R ./Upperclassman/shixiong "$skills/"
 fi
 ```
 
@@ -70,7 +70,7 @@ fi
 
 ## 参与改进
 
-欢迎提交 [Issue](https://github.com/atitititi/upperclassman-/issues) 或 Pull Request。一个有用的案例包括原始问题、可公开的最小材料、实际回答和期望判断。例如，模型把数据集当成基线时，可以附上表头和相关行，说明如何区分两者。请移除个人信息和未公开的研究内容。
+欢迎提交 [Issue](https://github.com/atitititi/Upperclassman/issues) 或 Pull Request。一个有用的案例包括原始问题、可公开的最小材料、实际回答和期望判断。例如，模型把数据集当成基线时，可以附上表头和相关行，说明如何区分两者。请移除个人信息和未公开的研究内容。
 
 修改行为请编辑 [SKILL.md](shixiong/SKILL.md)，展示信息在 [openai.yaml](shixiong/agents/openai.yaml)。建议用原问题和一个相近的新问题各试一次，在 PR 中说明判断发生了什么变化。
 
