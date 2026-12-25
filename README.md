@@ -14,7 +14,7 @@
 
 ## 先试一个问题
 
-安装后，在 Codex 里直接输入下面这段话，无需准备论文。
+安装后，在对话里直接输入下面这段话，无需准备论文。
 
 > $shixiong 我加了知识图谱，问答准确率从 61% 涨到 67%。能不能在论文里说，模型的多跳推理能力增强了？
 
@@ -27,35 +27,6 @@
 ```powershell
 帮我安装https://github.com/atitititi/Upperclassman.git这个skill
 ```
-
-需要 Git 和支持 Skills 的 Codex。技能本身没有额外的 Python 依赖。以下命令将仓库克隆到当前目录，再把 `shixiong` 复制到个人技能目录。若已有同名技能，请先比较本地改动。
-
-### Windows PowerShell
-
-```powershell
-git clone https://github.com/atitititi/Upperclassman.git
-$root = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { "$HOME/.codex" }
-$target = Join-Path $root "skills/shixiong"
-if (Test-Path $target) { throw "已存在 $target，请先检查本地版本" } else {
-    New-Item -ItemType Directory -Force -Path "$root/skills" | Out-Null
-    Copy-Item -Recurse ./Upperclassman/shixiong $target
-}
-```
-
-### macOS / Linux
-
-```bash
-git clone https://github.com/atitititi/Upperclassman.git &&
-skills="${CODEX_HOME:-$HOME/.codex}/skills" &&
-mkdir -p "$skills" &&
-if [ -e "$skills/shixiong" ]; then
-  echo "已存在 $skills/shixiong，请先检查本地版本"
-else
-  cp -R ./Upperclassman/shixiong "$skills/"
-fi
-```
-
-打开新的 Codex 会话，输入 `$shixiong` 查看能否选中「师兄.skill」。如果找不到，检查技能目录下是否直接存在 `shixiong/SKILL.md`，然后重启 Codex。更新时，在克隆目录执行 `git pull --ff-only`，再将改动同步到个人技能目录。
 
 ## 带着材料讨论
 
