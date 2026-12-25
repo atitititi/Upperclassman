@@ -24,6 +24,10 @@
 
 ## 安装
 
+```powershell
+帮我安装https://github.com/atitititi/Upperclassman.git这个skill
+```
+
 需要 Git 和支持 Skills 的 Codex。技能本身没有额外的 Python 依赖。以下命令将仓库克隆到当前目录，再把 `shixiong` 复制到个人技能目录。若已有同名技能，请先比较本地改动。
 
 ### Windows PowerShell
